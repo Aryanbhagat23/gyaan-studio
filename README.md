@@ -7,7 +7,7 @@ outlines, animated diagrams, maps and word animations), voices them in English a
 karaoke-style captions, music and sound effects, and exports vertical 1080×1920 videos for
 YouTube Shorts and Instagram Reels.
 
-First episode: **"How India gave the world ZERO"** (`stories/zero.yaml`), series *Invented in India #1*.
+First episode: **"The surprising story of ZERO"** (`stories/zero.yaml`), series *How It Started #1*.
 
 ## Features
 
@@ -15,8 +15,8 @@ First episode: **"How India gave the world ZERO"** (`stories/zero.yaml`), series
   lines in `en` and `hi`.
 - **Two languages from one script:** each language gets its own voice, timing and captions (Devanagari is shaped correctly).
 - **Cartoon characters** with blinking eyes, a mouth that moves with the voice, gestures and period costumes.
-- **Scene types:** phone hook, ancient village, number confusion, scholar writing rules, big word,
-  world-map journey (land only, no political borders), word-evolution chain, binary world, outro.
+- **Scene types:** phone hook, ancient village, number confusion, early "zeros" around the world, scholar writing rules, big word,
+  world-map journey (land only, no political borders), word-evolution chain, binary world, outro with a globe.
 - **Karaoke captions:** the word being spoken lights up.
 - **Audio:** Kokoro-82M text-to-speech (ONNX, offline), generated music and UI sounds, loudness-normalised mix.
 - **Website** (Gradio): load or edit a story, check it, render both languages, watch and download.
@@ -41,8 +41,8 @@ python -m gyaan.render stories/zero.yaml --lang en hi --out output
 ## Story format
 
 ```yaml
-title: {en: "How India gave the world ZERO", hi: "भारत ने दुनिया को ज़ीरो कैसे दिया"}
-series: {en: "INVENTED IN INDIA #1", hi: "भारत की खोज #1"}
+title: {en: "The surprising story of ZERO", hi: "ज़ीरो की हैरान कर देने वाली कहानी"}
+series: {en: "HOW IT STARTED #1", hi: "शुरुआत कैसे हुई #1"}
 voice: {en: af_heart, hi: hf_alpha}
 music: curious
 shots:

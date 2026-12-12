@@ -509,23 +509,88 @@ def draw_outro(S):
     k = pop(t, 0.05, 0.6)
     p.glow(540, 520, 330 * max(k, 0.01), "#ffd166", 0.7)
     big_digit(S, "0", 540, 470, 340, "#ff9f1c", scale=k, rot=math.sin(t * 2) * 0.05)
-    flag_k = pop(t, S.cue(0, 0.6), 0.5)
-    if flag_k > 0:
-        c = p.ctx
-        c.save()
-        c.translate(540, 770)
-        c.scale(max(flag_k, 1e-3), max(flag_k, 1e-3))
-        for i, col in enumerate(["#ff9933", "#ffffff", "#138808"]):
-            p.rect(-150, -75 + i * 50, 300, 50, col, r=0, ink=False)
-        p.circle(0, 0, 20, None, lw=5)
-        p.rect(-150, -75, 300, 150, None, r=8, lw=7)
-        c.restore()
+    badge_k = pop(t, S.cue(0, 0.5), 0.5)
+    if badge_k > 0:
+        globe(p, 540, 760, 105 * badge_k, t)
     host(S, 540, FLOOR + 330, 680, expr="smile", arms={"r": (150, 20), "l": (150, 20)})
     a = pop(t, S.cue(1, 0.0), 0.5)
     label_pill(S, S.tr(S.shot.get("ask")), 540, 930, 50, "#2ec4b6", "#1e1b2e", scale=a)
 
 
+def globe(p, x, y, r, t):
+    """Small spinning cartoon Earth."""
+    if r < 1:
+        return
+    c = p.ctx
+    p.circle(x, y, r, "#4cc9f0", lw=7)
+    c.save()
+    c.new_sub_path()
+    c.arc(x, y, r - 3, 0, 2 * math.pi)
+    c.clip()
+    off = (t * 0.25) % 1.0
+    blobs = [(-0.55, -0.35, 0.35, 0.22), (-0.35, 0.25, 0.2, 0.35), (0.2, -0.4, 0.3, 0.2), (0.35, 0.1, 0.25, 0.3),
+             (0.75, -0.15, 0.22, 0.16), (0.05, 0.55, 0.18, 0.12)]
+    for k in (-1, 0, 1):
+        for (bx, by, rx, ry) in blobs:
+            cx = x + ((bx + off * 2) % 2 - 1 + k * 2) * r
+            p.ellipse(cx, y + by * r, rx * r, ry * r, "#57cc99", ink=False)
+    c.restore()
+    for k in (0.45, 0.85):
+        p.ellipse(x, y, r * k, r, None, lw=3, alpha=0.35)
+    p.line([(x - r, y), (x + r, y)], INK, 3, alpha=0.35)
+    p.circle(x, y, r, None, lw=7)
+
+
+def draw_world_zeros(S):
+    """Two earlier 'zeros': the Babylonian placeholder and the Maya zero."""
+    p, t = S.p, S.t
+    bg_burst(S, "#f3f0ff", "#e4defc", speed=0.07)
+    cards = S.shot.get("cards", [])
+    for i, card in enumerate(cards[:2]):
+        k = pop(t, S.cue(i, 0.05), 0.5)
+        if k <= 0:
+            continue
+        y = 520 + i * 470
+        c = p.ctx
+        c.save()
+        c.translate(540, y)
+        c.scale(max(k, 1e-3), max(k, 1e-3))
+        p.rect(-430, -200, 860, 400, "#ffffff", r=40, lw=8)
+        if card.get("kind") == "babylon":
+            # clay tablet with wedge numerals and the slanted 'gap' marker
+            p.rect(-390, -150, 380, 300, "#c8a27a", r=26, lw=7)
+            for j, wx in enumerate((-330, -280, -230)):
+                p.poly([(wx, -60), (wx + 30, -60), (wx + 15, 10)], INK, ink=False)
+            glow = 0.5 + 0.5 * math.sin(t * 5)
+            p.glow(-150, -25, 70, "#ffd166", 0.4 + 0.4 * glow)
+            for j, (wx, wy) in enumerate(((-175, -50), (-140, -15))):
+                c.save()
+                c.translate(wx, wy)
+                c.rotate(-0.7)
+                p.poly([(0, -22), (26, -22), (13, 22)], "#7a1f2b", ink=False)
+                c.restore()
+            for j, wx in enumerate((-90, -50)):
+                p.poly([(wx, -60), (wx + 30, -60), (wx + 15, 10)], INK, ink=False)
+            p.line([(-370, 60), (-30, 60)], "#9c7650", 5)
+            p.line([(-370, 100), (-120, 100)], "#9c7650", 5)
+        else:
+            # Maya shell glyph for zero + dot/bar numerals
+            p.rect(-390, -150, 380, 300, "#e9d8a6", r=26, lw=7)
+            p.ellipse(-200, -10, 120, 70, "#f4f1de", lw=7)
+            for j in range(4):
+                c.new_path()
+                c.arc(-200, 40, 60 + j * 18, math.radians(205), math.radians(335))
+                c.set_source_rgba(*rgb(INK))
+                c.set_line_width(5)
+                c.stroke()
+            p.circle(-200, -45, 10, INK, ink=False)
+        p.text(S.tr(card.get("title")), 215, -55, 58, "#1e1b2e", font="baloo", weight="ExtraBold", maxw=390)
+        p.text(S.tr(card.get("sub")), 215, 60, 40, "#6c5ce7", font="baloo", weight="Bold", maxw=390)
+        c.restore()
+
+
 SCENES = {
+    "world_zeros": draw_world_zeros,
     "phone_hook": draw_phone_hook, "ancient_counting": draw_ancient_counting, "confusion": draw_confusion,
     "scholar_rules": draw_scholar_rules, "big_word": draw_big_word, "map_journey": draw_map_journey,
     "word_chain": draw_word_chain, "binary_world": draw_binary_world, "outro": draw_outro,
@@ -542,4 +607,5 @@ SFX = {
     "word_chain": [(0, 0.02, "pop"), (0, 0.26, "pop"), (0, 0.5, "pop"), (0, 0.74, "sparkle")],
     "binary_world": [(0, 0.0, "pop"), (0, 0.7, "pop"), (0, 0.85, "pop")],
     "outro": [(0, 0.0, "sparkle"), (1, 0.0, "pop")],
+    "world_zeros": [(0, 0.05, "pop"), (1, 0.05, "pop")],
 }

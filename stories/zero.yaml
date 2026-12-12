@@ -1,18 +1,21 @@
-# How India gave the world ZERO  -  Gyaan Studio, "Invented in India" #1
+# The surprising story of ZERO  -  Gyaan Studio, "How It Started" #1
 #
 # Facts used (all widely documented):
-#  - Brahmagupta's Brahmasphutasiddhanta (628 CE) gives rules for zero as a number:
+#  - Babylonian scribes used a placeholder sign (two slanted wedges) for an empty place by around 300 BCE,
+#    but not as a number on its own.
+#  - The Maya of Central America developed their own zero symbol independently (shell glyph).
+#  - Brahmagupta's Brahmasphutasiddhanta (628 CE, India) gives rules for zero as a number:
 #    a number minus itself is zero, a number plus zero is the number, a number times zero is zero.
-#  - al-Khwarizmi wrote on calculation with Hindu (Indian) numerals around 825 CE in Baghdad.
-#  - Fibonacci's Liber Abaci (1202) introduced Hindu-Arabic numerals, including zero, to Europe.
+#  - al-Khwarizmi wrote on calculation with Indian numerals around 825 CE in Baghdad.
+#  - Fibonacci's Liber Abaci (1202) brought these numerals, including zero, to Europe.
 #  - Word history: Sanskrit "shunya" (empty) -> Arabic "sifr" -> Latin "zephirum" -> "zero".
 
 title:
-  en: "How India gave the world ZERO"
-  hi: "भारत ने दुनिया को ज़ीरो कैसे दिया"
+  en: "The surprising story of ZERO"
+  hi: "ज़ीरो की हैरान कर देने वाली कहानी"
 series:
-  en: "INVENTED IN INDIA #1"
-  hi: "भारत की खोज #1"
+  en: "HOW IT STARTED #1"
+  hi: "शुरुआत कैसे हुई #1"
 voice:
   en: af_heart
   hi: hf_alpha
@@ -24,17 +27,17 @@ music: curious
 shots:
   - scene: phone_hook
     lines:
-      - en: "Every photo, every message, every rupee in your bank... runs on one number."
-        hi: "आपके फ़ोन की हर फ़ोटो, हर मैसेज, बैंक का हर रुपया... एक ही नंबर पर चलता है।"
-      - en: "And India gave it to the world."
-        hi: "और ये नंबर दुनिया को भारत ने दिया।"
+      - en: "Every photo, every message, all the money in your bank... runs on one tiny number."
+        hi: "आपके फ़ोन की हर फ़ोटो, हर मैसेज, बैंक का सारा पैसा... एक छोटे से नंबर पर चलता है।"
+      - en: "But zero took the whole world over a thousand years to invent."
+        hi: "लेकिन ज़ीरो को बनाने में पूरी दुनिया को हज़ार साल से भी ज़्यादा लगे।"
 
   - scene: ancient_counting
     lines:
       - en: "Thousands of years ago, people counted with stones and scratches on walls."
         hi: "हज़ारों साल पहले लोग पत्थरों और दीवार पर लकीरें खींचकर गिनती करते थे।"
-      - en: "But most of them had no symbol for... nothing."
-        hi: "लेकिन ज़्यादातर लोगों के पास 'कुछ नहीं' का कोई निशान ही नहीं था।"
+      - en: "But there was no symbol for... nothing."
+        hi: "लेकिन 'कुछ नहीं' का कोई निशान ही नहीं था।"
 
   - scene: confusion
     lines:
@@ -43,14 +46,28 @@ shots:
       - en: "Without a sign for empty, numbers got really confusing."
         hi: "खाली जगह का कोई निशान नहीं था, तो गिनती में बड़ी गड़बड़ होती थी।"
 
+  - scene: world_zeros
+    cards:
+      - kind: babylon
+        title: {en: "Babylon", hi: "बेबीलोन"}
+        sub: {en: "a mark for an empty place", hi: "खाली जगह का निशान"}
+      - kind: maya
+        title: {en: "The Maya", hi: "माया सभ्यता"}
+        sub: {en: "their very own zero", hi: "अपना ख़ुद का ज़ीरो"}
+    lines:
+      - en: "In Babylon, scribes used a little mark to show an empty place."
+        hi: "बेबीलोन में लिखने वाले, खाली जगह दिखाने के लिए एक छोटा सा निशान लगाते थे।"
+      - en: "And far away in Central America, the Maya created a zero of their own."
+        hi: "और बहुत दूर, मध्य अमेरिका में, माया लोगों ने अपना ख़ुद का ज़ीरो बनाया।"
+
   - scene: scholar_rules
     label:
-      en: "Brahmagupta · 628 CE"
-      hi: "ब्रह्मगुप्त · 628 ई."
+      en: "Brahmagupta · India · 628 CE"
+      hi: "ब्रह्मगुप्त · भारत · 628 ई."
     rules: ["5 − 5 = 0", "5 + 0 = 5", "5 × 0 = 0"]
     lines:
-      - en: "Then, in 628 CE, the Indian mathematician Brahmagupta did something bold."
-        hi: "फिर सन छह सौ अट्ठाईस में, भारत के गणितज्ञ ब्रह्मगुप्त ने कमाल कर दिया।"
+      - en: "Then, in 628 CE, the mathematician Brahmagupta in India went one step further."
+        hi: "फिर सन छह सौ अट्ठाईस में, भारत के गणितज्ञ ब्रह्मगुप्त एक कदम आगे गए।"
       - en: "He treated zero as a real number, and wrote down its rules."
         hi: "उन्होंने ज़ीरो को एक असली नंबर माना, और उसके नियम लिख दिए।"
 
@@ -69,10 +86,10 @@ shots:
       - {lon: 44.4, lat: 33.3, label: {en: "Baghdad · ~825", hi: "बग़दाद · ~825"}, who: scholar_baghdad}
       - {lon: 10.4, lat: 43.7, label: {en: "Pisa, Italy · 1202", hi: "पीसा, इटली · 1202"}, who: scholar_italy}
     lines:
-      - en: "From India, the idea travelled to Baghdad, where al-Khwarizmi wrote about Indian numbers around 825 CE."
-        hi: "भारत से ये सोच बग़दाद पहुँची, जहाँ लगभग आठ सौ पच्चीस में अल-ख़्वारिज़्मी ने भारतीय अंकों पर किताब लिखी।"
-      - en: "Then, in 1202, Fibonacci brought it to Europe."
-        hi: "फिर बारह सौ दो में, फ़िबोनाची इसे यूरोप ले गए।"
+      - en: "The idea travelled to Baghdad, where al-Khwarizmi wrote about these numbers around 825 CE."
+        hi: "ये सोच बग़दाद पहुँची, जहाँ लगभग आठ सौ पच्चीस में अल-ख़्वारिज़्मी ने इन अंकों पर किताब लिखी।"
+      - en: "Then, in 1202, Fibonacci brought them to Europe."
+        hi: "फिर बारह सौ दो में, फ़िबोनाची इन्हें यूरोप ले गए।"
 
   - scene: word_chain
     chain:
@@ -91,10 +108,10 @@ shots:
 
   - scene: outro
     ask:
-      en: "Which Indian invention next? Comment!"
-      hi: "अगली भारतीय खोज कौन सी? कमेंट करें!"
+      en: "What should we explain next? Comment!"
+      hi: "अगला टॉपिक कौन सा समझाएँ? कमेंट करें!"
     lines:
-      - en: "So the next time you see a zero, remember: it started in India."
-        hi: "तो अगली बार जब ज़ीरो देखें, तो याद रखिए, इसकी शुरुआत भारत में हुई थी।"
-      - en: "Follow for more!"
-        hi: "ऐसी और कहानियों के लिए फ़ॉलो करें!"
+      - en: "Many people, many places, one idea... and today, it runs the world."
+        hi: "अलग-अलग लोग, अलग-अलग जगहें, एक सोच... और आज यही दुनिया चला रही है।"
+      - en: "Follow to learn how everything started!"
+        hi: "हर चीज़ की शुरुआत जानने के लिए फ़ॉलो करें!"

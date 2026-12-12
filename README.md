@@ -18,7 +18,12 @@ First episode: **"The surprising story of ZERO"** (`stories/zero.yaml`), series 
 - **Scene types:** phone hook, ancient village, number confusion, early "zeros" around the world, scholar writing rules, big word,
   world-map journey (land only, no political borders), word-evolution chain, binary world, outro with a globe.
 - **Karaoke captions:** the word being spoken lights up.
-- **Audio:** Kokoro-82M text-to-speech (ONNX, offline), generated music and UI sounds, loudness-normalised mix.
+- **Expressive voices:** [Chatterbox Multilingual](https://huggingface.co/ResembleAI/chatterbox) (MIT, offline)
+  with an emotion per line (`calm`, `warm`, `curious`, `excited`, `dramatic`, `mysterious`, `proud`, `sad`, `funny`),
+  one consistent voice across English and Hindi (copied from a short reference clip, which can be your own voice),
+  and an automatic check: every line is transcribed with Whisper and regenerated if words are missing.
+  Kokoro-82M (fast, lighter) is used as a fallback (`engine: kokoro`).
+- **Audio:** generated music and UI sounds, loudness-normalised mix.
 - **Website** (Gradio): load or edit a story, check it, render both languages, watch and download.
 
 ## Quick start
@@ -26,7 +31,7 @@ First episode: **"The surprising story of ZERO"** (`stories/zero.yaml`), series 
 ```bash
 python -m venv venv
 venv\Scripts\activate          # Windows   (macOS/Linux: source venv/bin/activate)
-python setup.py                # installs packages + downloads the voice model (~350 MB, once)
+python setup.py                # installs packages + voice models (Python 3.13 recommended)
 python app.py                  # opens http://127.0.0.1:7862
 ```
 
@@ -37,6 +42,23 @@ Command line:
 ```bash
 python -m gyaan.render stories/zero.yaml --lang en hi --out output
 ```
+
+## Voices
+
+```yaml
+engine: chatterbox            # or kokoro
+emotion: warm                 # default for every line
+voice_ref: my_voice.wav       # optional: ~10 s of clean speech to give the channel its own voice
+shots:
+  - scene: phone_hook
+    lines:
+      - en: "But zero took the whole world over a thousand years to invent."
+        hi: "लेकिन ज़ीरो को बनाने में पूरी दुनिया को हज़ार साल से भी ज़्यादा लगे।"
+        emotion: excited
+```
+
+With an NVIDIA graphics card, `setup.py` installs the CUDA build of PyTorch so Chatterbox runs fast.
+The first render downloads the Chatterbox model (~3 GB) and the Whisper checker (~0.5 GB) once.
 
 ## Story format
 
@@ -66,7 +88,9 @@ shots:
 
 ## Credits and licences
 
-- Voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) via kokoro-onnx (Apache-2.0).
+- Voices: [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) by Resemble AI (MIT; its audio carries an
+  inaudible Perth watermark), [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) via kokoro-onnx (Apache-2.0).
+- Line checking: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) with OpenAI Whisper weights (MIT).
 - Fonts: Baloo 2, Inter, Anton, Noto Sans Devanagari from Google Fonts (SIL Open Font License).
 - Map outlines: [Natural Earth](https://www.naturalearthdata.com/) 1:110m (public domain).
 - Built with AI-assisted development (Claude Code).

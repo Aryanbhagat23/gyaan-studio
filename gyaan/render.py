@@ -69,6 +69,16 @@ def plan(story, lang, use_voice=True):
     voice = (story.get("voice") or {}).get(lang, "af_heart")
     speed = float((story.get("speed") or {}).get(lang, 1.0))
     alang = {"en": "en-us", "hi": "hi"}.get(lang, lang)
+    engine = str(story.get("engine", "chatterbox")).lower()
+    if engine == "chatterbox":
+        from . import voice as V
+        if not V.available():
+            log("warn", msg="Chatterbox not installed - using the Kokoro voice instead (pip install chatterbox-tts)")
+            engine = "kokoro"
+    ref = story.get("voice_ref")
+    if ref and not os.path.isabs(ref):
+        ref = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ref)
+    default_emotion = story.get("emotion", "warm")
     shots = []
     t = 0.0
     for si, shot in enumerate(story["shots"]):
@@ -78,7 +88,13 @@ def plan(story, lang, use_voice=True):
         for li, line in enumerate(shot.get("lines", [])):
             text = line.get(lang) or line.get("en", "")
             clip = None
-            if use_voice:
+            emotion = line.get("emotion") or shot.get("emotion") or default_emotion
+            if use_voice and engine == "chatterbox":
+                from . import voice as V
+                clip = V.say(text, lang, emotion, ref=ref, log=lambda m: log("stage", msg=m))
+                if speed != 1.0:
+                    clip = A.speed_change(clip, speed)
+            elif use_voice:
                 clip = A.tts(text, voice, alang, speed)
             dur = (len(clip) / A.SR) if clip is not None else max(1.2, 0.36 * len(text.split()))
             lines.append(dict(text=text, t0=t, t1=t + dur, clip=clip, words=word_times(text, t, dur)))
@@ -158,9 +174,11 @@ def wipe(p, u, color):
 
 
 # ------------------------------------------------------------------ render
-def render(story_path, lang, out_path, use_voice=True, max_seconds=None, preview=None):
+def render(story_path, lang, out_path, use_voice=True, max_seconds=None, preview=None, engine=None):
     with open(story_path, encoding="utf-8") as fh:
         story = yaml.safe_load(fh)
+    if engine:
+        story["engine"] = engine
     t_start = time.time()
     log("stage", msg="Preparing voice (%s)" % lang)
     shots, total = plan(story, lang, use_voice)
@@ -273,10 +291,12 @@ def main(argv=None):
     ap.add_argument("--out", default="output")
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--max-seconds", type=float, default=None)
+    ap.add_argument("--engine", default=None, help="chatterbox (expressive) or kokoro (fast)")
     a = ap.parse_args(argv)
     name = os.path.splitext(os.path.basename(a.story))[0]
     for lang in a.lang:
-        render(a.story, lang, os.path.join(a.out, "%s_%s.mp4" % (name, lang)), not a.no_voice, a.max_seconds)
+        render(a.story, lang, os.path.join(a.out, "%s_%s.mp4" % (name, lang)), not a.no_voice, a.max_seconds,
+               engine=a.engine)
 
 
 if __name__ == "__main__":

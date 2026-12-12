@@ -61,6 +61,14 @@ def tts(text, voice, lang="en-us", speed=1.0, tone=""):
     return x
 
 
+def speed_change(x, factor):
+    """Simple tempo change by resampling (factor < 1 = slower).  Small changes only (0.9-1.1)."""
+    if abs(factor - 1.0) < 1e-3:
+        return x
+    idx = np.arange(0, len(x) - 1, factor)
+    return np.interp(idx, np.arange(len(x)), x).astype(np.float32)
+
+
 # ============================================================================ synthesis helpers
 def _t(d):
     return np.arange(int(d * SR)) / SR

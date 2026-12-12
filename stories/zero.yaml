@@ -21,30 +21,38 @@ voice:
   hi: hf_alpha
 speed:
   en: 1.0
-  hi: 0.95
+  hi: 1.0
 music: curious
+engine: chatterbox        # expressive voice (falls back to kokoro if not installed)
+emotion: warm             # default emotion for every line
 
 shots:
   - scene: phone_hook
     lines:
       - en: "Every photo, every message, all the money in your bank... runs on one tiny number."
         hi: "आपके फ़ोन की हर फ़ोटो, हर मैसेज, बैंक का सारा पैसा... एक छोटे से नंबर पर चलता है।"
+        emotion: curious
       - en: "But zero took the whole world over a thousand years to invent."
         hi: "लेकिन ज़ीरो को बनाने में पूरी दुनिया को हज़ार साल से भी ज़्यादा लगे।"
+        emotion: excited
 
   - scene: ancient_counting
     lines:
       - en: "Thousands of years ago, people counted with stones and scratches on walls."
         hi: "हज़ारों साल पहले लोग पत्थरों और दीवार पर लकीरें खींचकर गिनती करते थे।"
+        emotion: warm
       - en: "But there was no symbol for... nothing."
         hi: "लेकिन 'कुछ नहीं' का कोई निशान ही नहीं था।"
+        emotion: mysterious
 
   - scene: confusion
     lines:
       - en: "So was this twenty-five... or two hundred and five?"
         hi: "तो ये पच्चीस है... या दो सौ पाँच?"
+        emotion: funny
       - en: "Without a sign for empty, numbers got really confusing."
-        hi: "खाली जगह का कोई निशान नहीं था, तो गिनती में बड़ी गड़बड़ होती थी।"
+        hi: "'खाली' के लिए कोई निशान नहीं था, तो गिनती में बड़ी गड़बड़ होती थी।"
+        emotion: warm
 
   - scene: world_zeros
     cards:
@@ -56,9 +64,11 @@ shots:
         sub: {en: "their very own zero", hi: "अपना ख़ुद का ज़ीरो"}
     lines:
       - en: "In Babylon, scribes used a little mark to show an empty place."
-        hi: "बेबीलोन में लिखने वाले, खाली जगह दिखाने के लिए एक छोटा सा निशान लगाते थे।"
+        hi: "बेबीलोन में लिखने वाले, किसी खाली अंक को दिखाने के लिए एक छोटा सा निशान लगाते थे।"
+        emotion: curious
       - en: "And far away in Central America, the Maya created a zero of their own."
         hi: "और बहुत दूर, मध्य अमेरिका में, माया लोगों ने अपना ख़ुद का ज़ीरो बनाया।"
+        emotion: warm
 
   - scene: scholar_rules
     label:
@@ -68,8 +78,10 @@ shots:
     lines:
       - en: "Then, in 628 CE, the mathematician Brahmagupta in India went one step further."
         hi: "फिर सन छह सौ अट्ठाईस में, भारत के गणितज्ञ ब्रह्मगुप्त एक कदम आगे गए।"
+        emotion: dramatic
       - en: "He treated zero as a real number, and wrote down its rules."
         hi: "उन्होंने ज़ीरो को एक असली नंबर माना, और उसके नियम लिख दिए।"
+        emotion: proud
 
   - scene: big_word
     word: "शून्य"
@@ -79,6 +91,7 @@ shots:
     lines:
       - en: "He called it shunya. It means: empty."
         hi: "इसे कहा गया शून्य। यानी, खाली।"
+        emotion: excited
 
   - scene: map_journey
     stops:
@@ -88,8 +101,10 @@ shots:
     lines:
       - en: "The idea travelled to Baghdad, where al-Khwarizmi wrote about these numbers around 825 CE."
         hi: "ये सोच बग़दाद पहुँची, जहाँ लगभग आठ सौ पच्चीस में अल-ख़्वारिज़्मी ने इन अंकों पर किताब लिखी।"
+        emotion: warm
       - en: "Then, in 1202, Fibonacci brought them to Europe."
         hi: "फिर बारह सौ दो में, फ़िबोनाची इन्हें यूरोप ले गए।"
+        emotion: warm
 
   - scene: word_chain
     chain:
@@ -100,11 +115,13 @@ shots:
     lines:
       - en: "Shunya became sifr in Arabic... zephirum in Latin... and finally, zero."
         hi: "शून्य, अरबी में बना सिफ़्र... लैटिन में ज़ेफ़िरम... और आख़िर में, ज़ीरो।"
+        emotion: curious
 
   - scene: binary_world
     lines:
       - en: "Today, every computer on Earth thinks in just two digits. Zero, and one."
         hi: "आज दुनिया का हर कंप्यूटर सिर्फ़ दो अंकों में सोचता है। शून्य, और एक।"
+        emotion: excited
 
   - scene: outro
     ask:
@@ -113,5 +130,7 @@ shots:
     lines:
       - en: "Many people, many places, one idea... and today, it runs the world."
         hi: "अलग-अलग लोग, अलग-अलग जगहें, एक सोच... और आज यही दुनिया चला रही है।"
+        emotion: warm
       - en: "Follow to learn how everything started!"
         hi: "हर चीज़ की शुरुआत जानने के लिए फ़ॉलो करें!"
+        emotion: excited

@@ -1,7 +1,13 @@
-"""One-time setup: installs packages and downloads the free Kokoro voice model (~350 MB).
+"""One-time setup: installs packages and downloads the free voice models.
 
-    python setup.py
+    python setup.py            (Python 3.13 recommended)
+
+- If an NVIDIA graphics card is found, installs the CUDA build of PyTorch so the expressive
+  Chatterbox voice runs fast (on Windows the normal PyTorch download is CPU-only).
+- Chatterbox (~3 GB) and the Whisper checker (~0.5 GB) download automatically the first time
+  you render with them.
 """
+import shutil
 import os
 import subprocess
 import sys
@@ -17,7 +23,13 @@ def main():
     if sys.version_info < (3, 10):
         sys.exit("Python 3.10 or newer is needed.")
     if "--skip-pip" not in sys.argv:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", os.path.join(ROOT, "requirements.txt")])
+        pip = [sys.executable, "-m", "pip", "install"]
+        subprocess.check_call(pip + ["--upgrade", "pip"])
+        if shutil.which("nvidia-smi"):
+            print("NVIDIA GPU found - installing PyTorch with CUDA (fast voices)...")
+            subprocess.check_call(pip + ["torch==2.6.0", "torchaudio==2.6.0", "--index-url",
+                                         "https://download.pytorch.org/whl/cu124"])
+        subprocess.check_call(pip + ["-r", os.path.join(ROOT, "requirements.txt")])
     os.makedirs(MODELS, exist_ok=True)
     for name in FILES:
         dst = os.path.join(MODELS, name)

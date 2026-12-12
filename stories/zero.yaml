@@ -1,0 +1,100 @@
+# How India gave the world ZERO  -  Gyaan Studio, "Invented in India" #1
+#
+# Facts used (all widely documented):
+#  - Brahmagupta's Brahmasphutasiddhanta (628 CE) gives rules for zero as a number:
+#    a number minus itself is zero, a number plus zero is the number, a number times zero is zero.
+#  - al-Khwarizmi wrote on calculation with Hindu (Indian) numerals around 825 CE in Baghdad.
+#  - Fibonacci's Liber Abaci (1202) introduced Hindu-Arabic numerals, including zero, to Europe.
+#  - Word history: Sanskrit "shunya" (empty) -> Arabic "sifr" -> Latin "zephirum" -> "zero".
+
+title:
+  en: "How India gave the world ZERO"
+  hi: "भारत ने दुनिया को ज़ीरो कैसे दिया"
+series:
+  en: "INVENTED IN INDIA #1"
+  hi: "भारत की खोज #1"
+voice:
+  en: af_heart
+  hi: hf_alpha
+speed:
+  en: 1.0
+  hi: 0.95
+music: curious
+
+shots:
+  - scene: phone_hook
+    lines:
+      - en: "Every photo, every message, every rupee in your bank... runs on one number."
+        hi: "आपके फ़ोन की हर फ़ोटो, हर मैसेज, बैंक का हर रुपया... एक ही नंबर पर चलता है।"
+      - en: "And India gave it to the world."
+        hi: "और ये नंबर दुनिया को भारत ने दिया।"
+
+  - scene: ancient_counting
+    lines:
+      - en: "Thousands of years ago, people counted with stones and scratches on walls."
+        hi: "हज़ारों साल पहले लोग पत्थरों और दीवार पर लकीरें खींचकर गिनती करते थे।"
+      - en: "But most of them had no symbol for... nothing."
+        hi: "लेकिन ज़्यादातर लोगों के पास 'कुछ नहीं' का कोई निशान ही नहीं था।"
+
+  - scene: confusion
+    lines:
+      - en: "So was this twenty-five... or two hundred and five?"
+        hi: "तो ये पच्चीस है... या दो सौ पाँच?"
+      - en: "Without a sign for empty, numbers got really confusing."
+        hi: "खाली जगह का कोई निशान नहीं था, तो गिनती में बड़ी गड़बड़ होती थी।"
+
+  - scene: scholar_rules
+    label:
+      en: "Brahmagupta · 628 CE"
+      hi: "ब्रह्मगुप्त · 628 ई."
+    rules: ["5 − 5 = 0", "5 + 0 = 5", "5 × 0 = 0"]
+    lines:
+      - en: "Then, in 628 CE, the Indian mathematician Brahmagupta did something bold."
+        hi: "फिर सन छह सौ अट्ठाईस में, भारत के गणितज्ञ ब्रह्मगुप्त ने कमाल कर दिया।"
+      - en: "He treated zero as a real number, and wrote down its rules."
+        hi: "उन्होंने ज़ीरो को एक असली नंबर माना, और उसके नियम लिख दिए।"
+
+  - scene: big_word
+    word: "शून्य"
+    sub:
+      en: "shunya  =  empty"
+      hi: "शून्य  =  खाली"
+    lines:
+      - en: "He called it shunya. It means: empty."
+        hi: "इसे कहा गया शून्य। यानी, खाली।"
+
+  - scene: map_journey
+    stops:
+      - {lon: 78.0, lat: 22.5, label: {en: "India · 628", hi: "भारत · 628"}, who: scholar_india}
+      - {lon: 44.4, lat: 33.3, label: {en: "Baghdad · ~825", hi: "बग़दाद · ~825"}, who: scholar_baghdad}
+      - {lon: 10.4, lat: 43.7, label: {en: "Pisa, Italy · 1202", hi: "पीसा, इटली · 1202"}, who: scholar_italy}
+    lines:
+      - en: "From India, the idea travelled to Baghdad, where al-Khwarizmi wrote about Indian numbers around 825 CE."
+        hi: "भारत से ये सोच बग़दाद पहुँची, जहाँ लगभग आठ सौ पच्चीस में अल-ख़्वारिज़्मी ने भारतीय अंकों पर किताब लिखी।"
+      - en: "Then, in 1202, Fibonacci brought it to Europe."
+        hi: "फिर बारह सौ दो में, फ़िबोनाची इसे यूरोप ले गए।"
+
+  - scene: word_chain
+    chain:
+      - {word: "शून्य", tag: {en: "Sanskrit", hi: "संस्कृत"}}
+      - {word: "sifr", tag: {en: "Arabic", hi: "अरबी"}}
+      - {word: "zephirum", tag: {en: "Latin", hi: "लैटिन"}}
+      - {word: "ZERO", tag: {en: "Today", hi: "आज"}}
+    lines:
+      - en: "Shunya became sifr in Arabic... zephirum in Latin... and finally, zero."
+        hi: "शून्य, अरबी में बना सिफ़्र... लैटिन में ज़ेफ़िरम... और आख़िर में, ज़ीरो।"
+
+  - scene: binary_world
+    lines:
+      - en: "Today, every computer on Earth thinks in just two digits. Zero, and one."
+        hi: "आज दुनिया का हर कंप्यूटर सिर्फ़ दो अंकों में सोचता है। शून्य, और एक।"
+
+  - scene: outro
+    ask:
+      en: "Which Indian invention next? Comment!"
+      hi: "अगली भारतीय खोज कौन सी? कमेंट करें!"
+    lines:
+      - en: "So the next time you see a zero, remember: it started in India."
+        hi: "तो अगली बार जब ज़ीरो देखें, तो याद रखिए, इसकी शुरुआत भारत में हुई थी।"
+      - en: "Follow for more!"
+        hi: "ऐसी और कहानियों के लिए फ़ॉलो करें!"

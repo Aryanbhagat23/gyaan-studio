@@ -1,0 +1,128 @@
+# The first photo took 8 hours  -  Gyaan Studio, "How It Started" #2
+#
+# Facts used (widely documented):
+#  - Camera obscura: described in the Chinese Mohist writings (~4th century BCE); Ibn al-Haytham explained
+#    it in his Book of Optics, written in Cairo in the early 1000s.
+#  - Nicephore Niepce, "View from the Window at Le Gras" (France, ~1826-27): bitumen on a pewter plate,
+#    hardened by light; exposure is usually estimated at about 8 hours (some estimates are longer).
+#  - Louis Daguerre, "Boulevard du Temple" (Paris, 1838): moving people did not register; a man having
+#    his boots polished stood still long enough - among the earliest people ever photographed.
+#  - Kodak camera (USA, 1888), slogan "You press the button, we do the rest."
+#  - Steven Sasson's digital camera prototype at Kodak (1975): 0.01 megapixels (100x100), about 23 seconds
+#    to record an image to cassette tape; roughly 8 pounds.
+#  - Today: billions of photos are taken every day.
+
+title:
+  en: "The first photo took 8 HOURS"
+  hi: "पहली फ़ोटो में 8 घंटे लगे थे"
+series:
+  en: "HOW IT STARTED #2"
+  hi: "शुरुआत कैसे हुई #2"
+voice:
+  en: af_heart
+  hi: hf_alpha
+speed:
+  en: 1.0
+  hi: 1.0
+music: curious
+engine: chatterbox
+emotion: warm
+
+shots:
+  - scene: photo_hook
+    hours_label: {en: "≈ 8 HOURS", hi: "≈ 8 घंटे"}
+    lines:
+      - en: "You take a photo in less than a second."
+        hi: "आप एक सेकंड से भी कम में फ़ोटो खींच लेते हैं।"
+        emotion: curious
+      - en: "But the very first photo ever taken needed about eight hours of sunlight."
+        hi: "लेकिन दुनिया की सबसे पहली फ़ोटो को लगभग आठ घंटे की धूप लगी थी।"
+        emotion: excited
+
+  - scene: camera_obscura
+    label1: {en: "China · ~400 BCE", hi: "चीन · ~400 ई.पू."}
+    label2: {en: "Ibn al-Haytham · Cairo", hi: "इब्न अल-हैथम · काहिरा"}
+    lines:
+      - en: "Over two thousand years ago, thinkers in China noticed something magical."
+        hi: "दो हज़ार साल से भी पहले, चीन के विद्वानों ने एक जादुई चीज़ देखी।"
+        emotion: mysterious
+      - en: "Light through a tiny hole paints an upside-down picture of the world."
+        hi: "एक छोटे से छेद से आती रोशनी, दुनिया की उल्टी तस्वीर बना देती है।"
+        emotion: curious
+      - en: "Around the year 1000, Ibn al-Haytham in Cairo explained exactly how it works."
+        hi: "सन एक हज़ार के आसपास, काहिरा में इब्न अल-हैथम ने समझाया कि ये कैसे होता है।"
+        emotion: warm
+      - en: "But for centuries, nobody could keep the picture. When the light left, it was gone."
+        hi: "लेकिन सदियों तक कोई उस तस्वीर को रोक नहीं पाया। रोशनी गई, तो तस्वीर भी गई।"
+        emotion: dramatic
+
+  - scene: first_photo
+    label: {en: "Nicéphore Niépce · France · ~1826", hi: "निसेफ़ोर नियेप्स · फ़्रांस · ~1826"}
+    lines:
+      - en: "Then in France, an inventor named Nicéphore Niépce tried something new."
+        hi: "फिर फ़्रांस में, निसेफ़ोर नियेप्स नाम के एक आविष्कारक ने कुछ नया आज़माया।"
+        emotion: warm
+      - en: "He coated a metal plate with a chemical that hardens in sunlight, and pointed his camera out of the window."
+        hi: "उन्होंने धातु की एक प्लेट पर ऐसा केमिकल लगाया जो धूप में सख़्त हो जाता है, और कैमरा खिड़की से बाहर रख दिया।"
+        emotion: curious
+      - en: "About eight hours later... the world's first photograph!"
+        hi: "लगभग आठ घंटे बाद... दुनिया की पहली फ़ोटो!"
+        emotion: excited
+
+  - scene: street_1838
+    label: {en: "Paris · 1838", hi: "पेरिस · 1838"}
+    tag: {en: "One of the first people ever photographed!", hi: "फ़ोटो में आने वाले सबसे पहले इंसानों में से एक!"}
+    lines:
+      - en: "In 1838, Louis Daguerre photographed a busy street in Paris. But it looked completely empty."
+        hi: "सन अठारह सौ अड़तीस में, लुई डागेर ने पेरिस की एक भीड़ भरी सड़क की फ़ोटो ली। लेकिन सड़क बिल्कुल ख़ाली दिखी।"
+        emotion: mysterious
+      - en: "People moved too fast to show up. Except one man, standing still to get his shoes polished."
+        hi: "लोग इतनी तेज़ चल रहे थे कि फ़ोटो में आए ही नहीं। बस एक आदमी, जो जूते पॉलिश करवाने के लिए खड़ा था।"
+        emotion: curious
+      - en: "He became one of the first people ever caught in a photo, and he never even knew it!"
+        hi: "वो फ़ोटो में आने वाले सबसे पहले इंसानों में से एक बन गया, और उसे पता भी नहीं चला!"
+        emotion: funny
+
+  - scene: kodak
+    label: {en: "Kodak · USA · 1888", hi: "कोडैक · अमेरिका · 1888"}
+    slogan: {en: "“You press the button, we do the rest.”", hi: "“आप बटन दबाइए, बाक़ी काम हम करेंगे।”"}
+    lines:
+      - en: "In 1888, the American company Kodak made a camera anyone could use."
+        hi: "सन अठारह सौ अट्ठासी में, अमेरिका की कंपनी कोडैक ने ऐसा कैमरा बनाया जिसे कोई भी चला सके।"
+        emotion: excited
+      - en: "Their slogan: You press the button, we do the rest."
+        hi: "उनका नारा था: आप बटन दबाइए, बाक़ी काम हम करेंगे।"
+        emotion: warm
+
+  - scene: digital_1975
+    label: {en: "Steven Sasson · USA · 1975", hi: "स्टीवन सैसन · अमेरिका · 1975"}
+    lines:
+      - en: "In 1975, engineer Steven Sasson built the first digital camera. It was as big as a toaster!"
+        hi: "सन उन्नीस सौ पचहत्तर में, इंजीनियर स्टीवन सैसन ने पहला डिजिटल कैमरा बनाया। वो एक टोस्टर जितना बड़ा था!"
+        emotion: funny
+      - en: "Each photo had just zero point zero one megapixels, and took twenty-three seconds to save."
+        hi: "हर फ़ोटो सिर्फ़ ज़ीरो पॉइंट ज़ीरो वन मेगापिक्सल की थी, और सेव होने में तेईस सेकंड लगते थे।"
+        emotion: curious
+
+  - scene: photo_today
+    label: {en: "BILLIONS of photos a day", hi: "हर दिन अरबों फ़ोटो"}
+    lines:
+      - en: "Today, we take billions of photos every single day."
+        hi: "आज हम हर दिन अरबों फ़ोटो खींचते हैं।"
+        emotion: excited
+      - en: "And it all started with eight hours of sunlight through a window in France."
+        hi: "और ये सब शुरू हुआ, फ़्रांस की एक खिड़की से आती आठ घंटे की धूप से।"
+        emotion: warm
+
+  - scene: outro_globe
+    hero: camera
+    ask:
+      en: "What should we explain next? Comment!"
+      hi: "अगला टॉपिक कौन सा समझाएँ? कमेंट करें!"
+    lines:
+      - en: "One idea, passed from China to Cairo, to France and America... and now it's in your pocket."
+        hi: "एक सोच, चीन से काहिरा, फ़्रांस और अमेरिका होते हुए... आज आपकी जेब में है।"
+        emotion: proud
+      - en: "Follow to learn how everything started!"
+        hi: "हर चीज़ की शुरुआत जानने के लिए फ़ॉलो करें!"
+        emotion: excited

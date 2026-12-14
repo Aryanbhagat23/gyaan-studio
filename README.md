@@ -7,7 +7,9 @@ outlines, animated diagrams, maps and word animations), voices them in English a
 karaoke-style captions, music and sound effects, and exports vertical 1080×1920 videos for
 YouTube Shorts and Instagram Reels.
 
-First episode: **"The surprising story of ZERO"** (`stories/zero.yaml`), series *How It Started #1*.
+Episodes (series *How It Started*):
+1. **"The surprising story of ZERO"** (`stories/zero.yaml`)
+2. **"The first photo took 8 HOURS"** (`stories/first_photo.yaml`)
 
 ## Features
 

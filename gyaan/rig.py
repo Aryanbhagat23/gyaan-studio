@@ -28,6 +28,23 @@ COSTUMES = {
                           top2="#9b0e19", pants="#5c4033", tunic=True, shoes="#3b2a1a", brows="#6b4226"),
     "kid": dict(skin="#e0ac69", hair="#1b1410", hair_style="short", top="#57cc99", top2="#3fa37a", pants="#3d5a80",
                 shoes="#ffffff", brows="#1b1410"),
+    # 1820s French inventor (Niepce, stylised): dark green coat, white cravat, grey hair
+    "inventor_1800s": dict(skin="#f1c27d", hair="#9e9e9e", hair_style="short", top="#2d4a3e", top2="#233a30",
+                           pants="#3b3024", shoes="#1b1410", cravat="#ffffff", brows="#7a7a7a"),
+    # 1830s Parisian gentleman (Daguerre, stylised): moustache, dark coat, top hat
+    "gentleman_1800s": dict(skin="#f1c27d", hair="#3b2a1a", hair_style="short", top="#1f2a44", top2="#17203a",
+                            pants="#2b2b2b", shoes="#1b1410", moustache="#3b2a1a", tophat="#1b1b1b", cravat="#e8e0cf",
+                            brows="#3b2a1a"),
+    # 1880s lady with a long dress and small hat
+    "lady_1800s": dict(skin="#f1c27d", hair="#5c3a21", hair_style="long", top="#7b2d5b", top2="#5f2347", robe=True,
+                       hat="#7b2d5b", shoes=None, brows="#5c3a21"),
+    # 1970s engineer (Sasson, stylised): glasses, brown jacket, tie, big hair
+    "engineer_1970s": dict(skin="#f1c27d", hair="#6b4226", hair_style="short", top="#8b5e3c", top2="#6e4a2f",
+                           pants="#4a3b2a", shoes="#2b1d14", glasses=True, tie="#c1121f", moustache="#6b4226",
+                           brows="#6b4226"),
+    # shoe-shine boy, 1830s
+    "worker_1800s": dict(skin="#e0ac69", hair="#3b2a1a", hair_style="short", top="#8d6e63", top2="#6d4c41",
+                         pants="#4e342e", shoes="#2b1d14", cap="#5d4037", brows="#3b2a1a"),
 }
 
 
@@ -104,6 +121,10 @@ def draw(p, x, y, height_px, pose=None, costume="host", hold=None):
         p.rect(-0.27, -1.31, 0.54, 0.4, top, r=0.14, ink=False)
     if C.get("shawl"):
         p.poly([(-0.27, -1.28), (-0.05, -1.3), (0.3, -0.8), (0.24, -0.62), (0.06, -0.78)], C["shawl"], lw=lw)
+    if C.get("cravat"):
+        p.poly([(-0.1, -1.31), (0.1, -1.31), (0.06, -1.12), (0.0, -1.06), (-0.06, -1.12)], C["cravat"], lw=lw * 0.8)
+    if C.get("tie"):
+        p.poly([(-0.035, -1.3), (0.035, -1.3), (0.05, -0.92), (0.0, -0.86), (-0.05, -0.92)], C["tie"], lw=lw * 0.7)
     # ---- arms
     hand_r = None
     for side, (a1, a2) in ((-1, la), (1, ra)):
@@ -170,6 +191,14 @@ def _head(p, C, pose, lw, t):
     elif hs in ("short", "ponytail", "long"):
         p.poly([(-0.31, -0.02), (-0.3, -0.22), (-0.16, -0.33), (0.05, -0.35), (0.24, -0.29), (0.32, -0.12),
                 (0.31, 0.0), (0.2, -0.14), (0.02, -0.18), (-0.14, -0.12)], hair, lw=lw, smooth=True)
+    if C.get("tophat"):
+        p.rect(-0.36, -0.3, 0.72, 0.07, C["tophat"], r=0.03, lw=lw)
+        p.rect(-0.24, -0.72, 0.48, 0.44, C["tophat"], r=0.04, lw=lw)
+        p.rect(-0.24, -0.38, 0.48, 0.06, "#7a1f2b", ink=False)
+    if C.get("hat"):
+        p.ellipse(0.0, -0.3, 0.36, 0.08, C["hat"], lw=lw)
+        p.ellipse(0.02, -0.38, 0.2, 0.12, C["hat"], lw=lw)
+        p.circle(0.18, -0.42, 0.05, "#ffd166", lw=lw * 0.7)
     if C.get("tilak"):
         p.rect(-0.018, -0.2, 0.036, 0.1, "#e63946", r=0.018, ink=False)
     # eyes
@@ -195,6 +224,9 @@ def _head(p, C, pose, lw, t):
         p.line([(-0.005, -0.03), (0.005, -0.03)], INK, lw * 0.8)
     # nose
     p.line([(0.0, 0.03), (0.025, 0.08), (0.0, 0.09)], shade(skin, 0.7), lw * 0.7)
+    if C.get("moustache"):
+        for sx in (-1, 1):
+            p.ellipse(sx * 0.06, 0.125, 0.07, 0.03, C["moustache"], lw=lw * 0.6, rot=sx * 0.25)
     # cheeks
     for sx in (-1, 1):
         p.ellipse(sx * 0.18, 0.1, 0.05, 0.03, (1.0, 0.45, 0.45, 0.35), ink=False)

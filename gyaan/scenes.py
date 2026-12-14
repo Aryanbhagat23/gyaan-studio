@@ -609,3 +609,10 @@ SFX = {
     "outro": [(0, 0.0, "sparkle"), (1, 0.0, "pop")],
     "world_zeros": [(0, 0.05, "pop"), (1, 0.05, "pop")],
 }
+
+
+# extra scene packs register themselves here
+from . import scenes_photo as _photo  # noqa: E402
+
+SCENES.update(_photo.SCENES)
+SFX.update(_photo.SFX)

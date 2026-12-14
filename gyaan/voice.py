@@ -106,7 +106,10 @@ def check(wav, text, lang):
     stutter = stutter or any(a == b and len(a) > 2 for a, b in zip(words, words[1:]))
     tail = want[-max(8, len(want) // 4):]
     end = difflib.SequenceMatcher(None, tail, got[-len(tail) * 2:]).ratio() if got else 0.0
-    return (0.7 * overall + 0.3 * end) * (0.6 if stutter else 1.0), heard
+    # extra sounds/words after the line ended (a common TTS artefact) also fail the check
+    extra = max(0, len(got) - len(want)) / max(1, len(want))
+    penalty = 1.0 - min(0.5, extra * 2.0) if extra > 0.06 else 1.0
+    return (0.7 * overall + 0.3 * end) * (0.6 if stutter else 1.0) * penalty, heard
 
 
 _ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
@@ -130,9 +133,11 @@ def _under_1000(n):
 
 def number_words(n, year=False):
     """English words for an integer; years read the natural way (1202 -> twelve hundred and two)."""
-    if year and 1100 <= n <= 1999 and n % 100 != 0:
+    if year and 1100 <= n <= 2099 and n % 100 != 0 and not (2000 <= n <= 2009):
         hi, lo = divmod(n, 100)
-        return _under_1000(hi) + " hundred and " + _under_1000(lo)
+        if lo < 10:                                   # 1202 -> twelve hundred and two
+            return _under_1000(hi) + " hundred and " + _under_1000(lo)
+        return _under_1000(hi) + " " + _under_1000(lo)  # 1838 -> eighteen thirty-eight
     if n < 1000:
         return _under_1000(n)
     if n < 1_000_000:
@@ -148,7 +153,7 @@ def speakable(text, lang):
     t = re.sub(r"\b(\d{1,4})\s*(CE|BCE|AD|BC)\b",
                lambda m: number_words(int(m.group(1)), True) + " " + ".".join(m.group(2)) + ".", text)
     t = re.sub(r"\b(?:in|year|around|by)\s+(\d{3,4})\b",
-               lambda m: m.group(0).split()[0] + " " + number_words(int(m.group(1)), True), t)
+               lambda m: m.group(0).split()[0] + " " + number_words(int(m.group(1)), True), t, flags=re.I)
     t = re.sub(r"\b\d+\b", lambda m: number_words(int(m.group(0))), t)
     t = re.sub(r"(\b[A-Z]\.)\.(?!\.)", r"\1", t)        # "C.E.." -> "C.E."
     return t
